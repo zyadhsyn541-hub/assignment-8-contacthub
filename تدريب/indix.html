@@ -1,0 +1,652 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+    <link rel="stylesheet" href="./css/media.css">
+
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ًWhat For Dinner</title>
+
+   
+
+      <link rel="stylesheet" href="./css/all.min.css">  
+ <link rel="stylesheet" href="./css/ziad.css">
+<link rel="stylesheet" href="./css/media.css">
+</head>
+
+
+<body>
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ContactHub - Smart Contact Manager</title>
+
+  <!-- Bootstrap 5 + Font Awesome + SweetAlert2 -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+  <style>
+    :root {
+      --bg-page: #f5f7fb;
+      --brand-purple: #5b3df5;
+      --brand-purple-dark: #492fd6;
+      --border-soft: #e6e9f2;
+      --text-muted: #6c7280;
+    }
+
+    body {
+      background: linear-gradient(180deg, #f8f9fd 0%, var(--bg-page) 100%);
+      color: #161822;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      min-height: 100vh;
+    }
+
+    /* Top Header */
+    .app-header {
+      background: #ffffff;
+      border-bottom: 1px solid var(--border-soft);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .brand-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 12px;
+      background: var(--brand-purple);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 1.05rem;
+      box-shadow: 0 8px 18px rgba(91, 61, 245, 0.25);
+    }
+
+    .btn-brand {
+      background: var(--brand-purple);
+      color: #fff;
+      border: none;
+      border-radius: 10px;
+      padding: 0.55rem 1rem;
+      font-weight: 600;
+    }
+
+    .btn-brand:hover {
+      background: var(--brand-purple-dark);
+      color: #fff;
+    }
+
+    .avatar-circle {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: #1f2430;
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    /* Stat Cards */
+    .stat-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1.1rem 1.25rem;
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      box-shadow: 0 2px 10px rgba(17, 24, 39, 0.02);
+    }
+
+    .stat-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 1rem;
+      flex-shrink: 0;
+    }
+
+    .stat-total .stat-icon { background: #1677ff; }
+    .stat-fav .stat-icon { background: #f59e0b; }
+    .stat-emerg .stat-icon { background: #e11d48; }
+
+    .stat-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .stat-value {
+      font-size: 1.55rem;
+      font-weight: 800;
+      line-height: 1.1;
+    }
+
+    /* Search Box */
+    .search-wrapper {
+      position: relative;
+    }
+
+    .search-wrapper i {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: #9ca3af;
+    }
+
+    .search-input {
+      padding-left: 2.5rem;
+      border-radius: 12px;
+      border: 1px solid var(--border-soft);
+      background: #fff;
+      height: 46px;
+    }
+
+    .search-input:focus {
+      border-color: var(--brand-purple);
+      box-shadow: 0 0 0 3px rgba(91, 61, 245, 0.12);
+    }
+
+    /* Empty State */
+    .empty-state {
+      padding: 4.5rem 1rem;
+      text-align: center;
+    }
+
+    .empty-box {
+      width: 68px;
+      height: 68px;
+      border-radius: 16px;
+      background: #eef1f7;
+      color: #9ca3af;
+      display: grid;
+      place-items: center;
+      margin: 0 auto 1rem;
+      font-size: 1.6rem;
+    }
+
+    /* Contact Cards */
+    .contact-card {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 16px;
+      padding: 1rem 1.1rem;
+      height: 100%;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .contact-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 24px rgba(17, 24, 39, 0.06);
+    }
+
+    /* Side Panels (Favorites & Emergency) */
+    .side-panel {
+      border-radius: 16px;
+      padding: 1.15rem;
+      border: 1px solid var(--border-soft);
+    }
+
+    .fav-panel {
+      background: linear-gradient(180deg, #fffbeb 0%, #ffffff 55%);
+    }
+
+    .emerg-panel {
+      background: linear-gradient(180deg, #fff1f2 0%, #ffffff 55%);
+    }
+
+    .panel-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 0.9rem;
+    }
+
+    .fav-panel .panel-badge { background: #f59e0b; }
+    .emerg-panel .panel-badge { background: #e11d48; }
+
+    .mini-item {
+      background: #fff;
+      border: 1px solid var(--border-soft);
+      border-radius: 12px;
+      padding: 0.65rem 0.75rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header class="app-header py-3 mb-4">
+    <div class="container d-flex justify-content-between align-items-center">
+      <div class="d-flex align-items-center gap-3">
+        <div class="brand-icon">
+          <i class="fa-solid fa-address-book"></i>
+        </div>
+        <div>
+          <h1 class="h5 mb-0 fw-bold">Contact<span style="color: var(--brand-purple);">Hub</span></h1>
+          <small class="text-muted">Smart Contact Manager</small>
+        </div>
+      </div>
+
+      <div class="d-flex align-items-center gap-2">
+        <button id="openAddModalBtn" class="btn btn-brand">
+          <i class="fa-solid fa-plus me-1"></i> Add Contact
+        </button>
+        <button class="btn btn-light border rounded-3 d-none d-sm-inline-flex" title="Notifications">
+          <i class="fa-regular fa-bell"></i>
+        </button>
+        <button class="btn btn-light border rounded-3 d-none d-sm-inline-flex" title="Settings">
+          <i class="fa-solid fa-gear"></i>
+        </button>
+        <div class="avatar-circle" title="Ziad">Z</div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main class="container pb-5">
+
+    <!-- Stats Row -->
+    <div class="row g-3 mb-4">
+      <div class="col-md-4">
+        <div class="stat-card stat-total">
+          <div class="stat-icon"><i class="fa-solid fa-users"></i></div>
+          <div>
+            <div class="stat-label">Total</div>
+            <div id="totalCount" class="stat-value">0</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card stat-fav">
+          <div class="stat-icon"><i class="fa-solid fa-star"></i></div>
+          <div>
+            <div class="stat-label">Favorites</div>
+            <div id="favoritesCount" class="stat-value">0</div>
+          </div>
+        </div>
+      </div>
+      <div class="col-md-4">
+        <div class="stat-card stat-emerg">
+          <div class="stat-icon"><i class="fa-solid fa-heart-pulse"></i></div>
+          <div>
+            <div class="stat-label">Emergency</div>
+            <div id="emergencyCount" class="stat-value">0</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Main Grid: Left (Contacts) / Right (Favorites & Emergency) -->
+    <div class="row g-4 align-items-start">
+      <div class="col-lg-8">
+        <div class="mb-3">
+          <h2 class="h3 fw-bold mb-1">All Contacts</h2>
+          <p id="contactsSubtitle" class="text-muted mb-3">Manage and organize your 0 contacts</p>
+
+          <div class="search-wrapper">
+            <i class="fa-solid fa-magnifying-glass"></i>
+            <input
+              id="searchInput"
+              type="text"
+              class="form-control search-input"
+              placeholder="Search by name, phone, or email..."
+            />
+          </div>
+        </div>
+
+        <div id="contactsContainer" class="row g-3"></div>
+      </div>
+
+      <div class="col-lg-4 d-flex flex-column gap-3">
+        <!-- Favorites -->
+        <section class="side-panel fav-panel">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="panel-badge"><i class="fa-solid fa-star"></i></div>
+            <div>
+              <h3 class="h6 fw-bold mb-0">Favorites</h3>
+              <small class="text-muted">Quick access to starred contacts</small>
+            </div>
+          </div>
+          <div id="favoritesContainer"></div>
+        </section>
+
+        <!-- Emergency -->
+        <section class="side-panel emerg-panel">
+          <div class="d-flex align-items-center gap-2 mb-3">
+            <div class="panel-badge"><i class="fa-solid fa-heart-pulse"></i></div>
+            <div>
+              <h3 class="h6 fw-bold mb-0">Emergency</h3>
+              <small class="text-muted">Important contacts for urgent calls</small>
+            </div>
+          </div>
+          <div id="emergencyContainer"></div>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <!-- Add / Edit Modal -->
+  <div class="modal fade" id="contactModal" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content border-0 rounded-4">
+        <div class="modal-header border-0 pb-0">
+          <h5 id="modalTitle" class="modal-title fw-bold">Add Contact</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Full Name</label>
+            <input id="contactName" type="text" class="form-control" placeholder="e.g. Ziad Hussien" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Phone Number</label>
+            <input id="contactPhone" type="tel" class="form-control" placeholder="010xxxxxxxx" />
+          </div>
+          <div class="mb-3">
+            <label class="form-label fw-semibold">Email Address</label>
+            <input id="contactEmail" type="email" class="form-control" placeholder="name@example.com" />
+          </div>
+          <div class="row g-2">
+            <div class="col-6">
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="isFavoriteCheck" />
+                <label class="form-check-label" for="isFavoriteCheck">Add to Favorites</label>
+              </div>
+            </div>
+            <div class="col-6">
+              <div class="form-check mt-2">
+                <input class="form-check-input" type="checkbox" id="isEmergencyCheck" />
+                <label class="form-check-label" for="isEmergencyCheck">Emergency Contact</label>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="modal-footer border-0 pt-0">
+          <button type="button" class="btn btn-light" data-bs-dismiss="modal">Cancel</button>
+          <button id="saveContactBtn" type="button" class="btn btn-brand">Save Contact</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    const STORAGE_KEY = "contacthub_contacts_v1";
+    let contacts = JSON.parse(localStorage.getItem(STORAGE_KEY)) || [];
+    let editingId = null;
+
+    const modalEl = document.getElementById("contactModal");
+    const bsModal = new bootstrap.Modal(modalEl);
+
+    const openAddModalBtn = document.getElementById("openAddModalBtn");
+    const saveContactBtn = document.getElementById("saveContactBtn");
+    const modalTitle = document.getElementById("modalTitle");
+
+    const nameInput = document.getElementById("contactName");
+    const phoneInput = document.getElementById("contactPhone");
+    const emailInput = document.getElementById("contactEmail");
+    const favCheck = document.getElementById("isFavoriteCheck");
+    const emergCheck = document.getElementById("isEmergencyCheck");
+    const searchInput = document.getElementById("searchInput");
+
+    const nameRegex = /^[\p{L}\s]{3,40}$/u;
+    const phoneRegex = /^01[0125][0-9]{8}$/;
+    const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+    function saveStorage() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(contacts));
+    }
+
+    function validate(name, phone, email) {
+      if (!nameRegex.test(name)) {
+        Swal.fire("Invalid Name", "Name must be at least 3 letters.", "warning");
+        return false;
+      }
+      if (!phoneRegex.test(phone)) {
+        Swal.fire("Invalid Phone", "Enter a valid Egyptian mobile number (010/011/012/015).", "warning");
+        return false;
+      }
+      if (email && !emailRegex.test(email)) {
+        Swal.fire("Invalid Email", "Enter a valid email address.", "warning");
+        return false;
+      }
+      return true;
+    }
+
+    function resetForm() {
+      editingId = null;
+      modalTitle.textContent = "Add Contact";
+      saveContactBtn.textContent = "Save Contact";
+      nameInput.value = "";
+      phoneInput.value = "";
+      emailInput.value = "";
+      favCheck.checked = false;
+      emergCheck.checked = false;
+    }
+
+    openAddModalBtn.addEventListener("click", () => {
+      resetForm();
+      bsModal.show();
+    });
+
+    saveContactBtn.addEventListener("click", () => {
+      const name = nameInput.value.trim();
+      const phone = phoneInput.value.trim();
+      const email = emailInput.value.trim();
+
+      if (!validate(name, phone, email)) return;
+
+      if (editingId !== null) {
+        contacts = contacts.map((c) =>
+          c.id === editingId
+            ? { ...c, name, phone, email, isFavorite: favCheck.checked, isEmergency: emergCheck.checked }
+            : c
+        );
+        Swal.fire({ icon: "success", title: "Updated!", timer: 1400, showConfirmButton: false });
+      } else {
+        contacts.unshift({
+          id: Date.now(),
+          name,
+          phone,
+          email,
+          isFavorite: favCheck.checked,
+          isEmergency: emergCheck.checked
+        });
+        Swal.fire({ icon: "success", title: "Added!", timer: 1400, showConfirmButton: false });
+      }
+
+      saveStorage();
+      renderAll();
+      bsModal.hide();
+    });
+
+    function editContact(id) {
+      const contact = contacts.find((c) => c.id === id);
+      if (!contact) return;
+
+      editingId = id;
+      modalTitle.textContent = "Update Contact";
+      saveContactBtn.textContent = "Update Contact";
+      nameInput.value = contact.name;
+      phoneInput.value = contact.phone;
+      emailInput.value = contact.email;
+      favCheck.checked = contact.isFavorite;
+      emergCheck.checked = contact.isEmergency;
+      bsModal.show();
+    }
+
+    function deleteContact(id) {
+      const contact = contacts.find((c) => c.id === id);
+      if (!contact) return;
+
+      Swal.fire({
+        title: "Are you sure?",
+        text: `Delete "${contact.name}" permanently?`,
+        icon: "warning",
+        showCancelButton: true,
+        confirmButtonColor: "#e11d48",
+        confirmButtonText: "Delete",
+        cancelButtonText: "Cancel"
+      }).then((result) => {
+        if (result.isConfirmed) {
+          contacts = contacts.filter((c) => c.id !== id);
+          saveStorage();
+          renderAll();
+          Swal.fire({ icon: "success", title: "Deleted!", timer: 1200, showConfirmButton: false });
+        }
+      });
+    }
+
+    function toggleFlag(id, key) {
+      contacts = contacts.map((c) => (c.id === id ? { ...c, [key]: !c[key] } : c));
+      saveStorage();
+      renderAll();
+    }
+
+    function renderStats() {
+      document.getElementById("totalCount").textContent = contacts.length;
+      document.getElementById("favoritesCount").textContent = contacts.filter((c) => c.isFavorite).length;
+      document.getElementById("emergencyCount").textContent = contacts.filter((c) => c.isEmergency).length;
+      document.getElementById("contactsSubtitle").textContent =
+        `Manage and organize your ${contacts.length} contacts`;
+    }
+
+    function renderContacts() {
+      const query = searchInput.value.trim().toLowerCase();
+      const filtered = contacts.filter(
+        (c) =>
+          c.name.toLowerCase().includes(query) ||
+          c.phone.toLowerCase().includes(query) ||
+          c.email.toLowerCase().includes(query)
+      );
+
+      const container = document.getElementById("contactsContainer");
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="col-12 empty-state">
+            <div class="empty-box"><i class="fa-regular fa-address-card"></i></div>
+            <div class="fw-bold text-secondary mb-1">No contacts found</div>
+            <div class="text-muted small">Click "Add Contact" to get started</div>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map(
+          (c) => `
+          <div class="col-md-6">
+            <div class="contact-card d-flex flex-column justify-content-between">
+              <div class="d-flex justify-content-between align-items-start mb-2">
+                <div>
+                  <h5 class="fw-bold mb-1">${c.name}</h5>
+                  ${c.isEmergency ? '<span class="badge bg-danger-subtle text-danger">Emergency</span>' : ""}
+                </div>
+                <div class="d-flex gap-1">
+                  <button onclick="toggleFlag(${c.id}, 'isFavorite')" class="btn btn-sm btn-light" title="Favorite">
+                    <i class="${c.isFavorite ? "fa-solid text-warning" : "fa-regular text-secondary"} fa-star"></i>
+                  </button>
+                  <button onclick="toggleFlag(${c.id}, 'isEmergency')" class="btn btn-sm btn-light" title="Emergency">
+                    <i class="${c.isEmergency ? "fa-solid text-danger" : "fa-regular text-secondary"} fa-heart"></i>
+                  </button>
+                </div>
+              </div>
+
+              <div class="small text-secondary mb-3">
+                <div class="mb-1"><i class="fa-solid fa-phone me-2 text-success"></i>${c.phone}</div>
+                <div><i class="fa-solid fa-envelope me-2 text-primary"></i>${c.email || "—"}</div>
+              </div>
+
+              <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+                <div class="d-flex gap-1">
+                  <a href="tel:${c.phone}" class="btn btn-sm btn-outline-success" title="Call">
+                    <i class="fa-solid fa-phone"></i>
+                  </a>
+                  ${
+                    c.email
+                      ? `<a href="mailto:${c.email}" class="btn btn-sm btn-outline-primary" title="Email"><i class="fa-solid fa-envelope"></i></a>`
+                      : ""
+                  }
+                </div>
+                <div class="d-flex gap-1">
+                  <button onclick="editContact(${c.id})" class="btn btn-sm btn-outline-secondary" title="Edit">
+                    <i class="fa-solid fa-pen"></i>
+                  </button>
+                  <button onclick="deleteContact(${c.id})" class="btn btn-sm btn-outline-danger" title="Delete">
+                    <i class="fa-solid fa-trash"></i>
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderSidePanel(containerId, filterKey, emptyText) {
+      const list = contacts.filter((c) => c[filterKey]);
+      const el = document.getElementById(containerId);
+
+      if (list.length === 0) {
+        el.innerHTML = `<div class="text-center text-muted small py-4">${emptyText}</div>`;
+        return;
+      }
+
+      el.innerHTML = list
+        .map(
+          (c) => `
+          <div class="mini-item d-flex justify-content-between align-items-center mb-2">
+            <div>
+              <div class="fw-semibold small">${c.name}</div>
+              <div class="text-muted" style="font-size: 0.78rem;">${c.phone}</div>
+            </div>
+            <div class="d-flex gap-1">
+              <a href="tel:${c.phone}" class="btn btn-sm btn-success py-0 px-2"><i class="fa-solid fa-phone"></i></a>
+              <button onclick="toggleFlag(${c.id}, '${filterKey}')" class="btn btn-sm btn-light py-0 px-2">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+    }
+
+    function renderAll() {
+      renderStats();
+      renderContacts();
+      renderSidePanel("favoritesContainer", "isFavorite", "No favorites yet");
+      renderSidePanel("emergencyContainer", "isEmergency", "No emergency contacts");
+    }
+
+    searchInput.addEventListener("input", renderContacts);
+    renderAll();
+  </script>
+</body>
+</html>
+
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    <script src="./j.s/maim.js"></script>
+
+</body>
+
+</html>
